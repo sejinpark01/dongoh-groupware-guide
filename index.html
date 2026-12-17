@@ -1,0 +1,1104 @@
+<!doctype html><html lang="ko" data-active-view="home"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>동오정밀 | 메일플러그 전환 안내</title><style>
+:root{color-scheme:light;--page:#f3f6f8;--paper:#fff;--ink:#192d40;--muted:#4c6477;--navy:#132f4b;--blue:#15507d;--accent:#f7d178;--tint:#edf4fb;--line:#d5e0e8;--max:1120px}
+:root {
+  --panel-line: #a1b4c4;
+  --grid-line: #99adbf;
+  --soft-line: #c1cfdb;
+  --soft-surface: #f4f8fb;
+  --raised-surface: #edf4fa;
+  --selected-surface: #e3effa;
+  --selected-ink: #153e5c;
+  --solid-action: #1b4d71;
+  --solid-label: #fff;
+  --panel-shadow: 0 8px 24px #1c3d5910;
+  --nav-height: 50px;
+  --search-line: #62839e;
+  --hover-line: #6488a5;
+}
+:root[data-theme="dark"] {
+  --panel-line: #688399;
+  --grid-line: #617a90;
+  --soft-line: #537086;
+  --soft-surface: #1c2e40;
+  --raised-surface: #233a50;
+  --selected-surface: #254058;
+  --selected-ink: #d5ebfb;
+  --solid-action: #b6d9f4;
+  --solid-label: #142b40;
+  --panel-shadow: 0 8px 24px #020b1433;
+  --search-line: #87a5bc;
+  --hover-line: #9cbdd6;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.56 "Malgun Gothic","맑은 고딕",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0}
+button,input{font:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid #296fa2;outline-offset:4px}
+[hidden]{display:none!important}
+.wrap{width:min(var(--max),calc(100% - 56px));margin-inline:auto}
+.skip{position:fixed;inset:8px auto auto 8px;z-index:4;transform:translateY(-160%);padding:8px 13px;border:1px solid var(--line);background:#fff;color:var(--blue)}
+.skip:focus{transform:none}
+.head{background:var(--paper);border-bottom:1px solid var(--line)}
+.head-inner{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:65px}
+.brand{display:flex;gap:15px;align-items:center;text-decoration:none;color:var(--muted);font-size:13px;font-weight:700}
+.brand img{width:107px;height:auto;display:block}
+.brand span{border-left:1px solid var(--line);padding-left:15px}
+.head nav{display:flex;align-items:center;gap:21px}
+.head nav a{display:grid;align-items:center;min-height:44px;text-decoration:none;font-size:14px;font-weight:750;color:var(--blue);white-space:nowrap}
+.head nav a:hover{text-decoration:underline;text-underline-offset:4px}
+main{padding-top:26px}
+
+h1{font-size:clamp(33px,4.4vw,54px);line-height:1.2;letter-spacing:-.064em;font-weight:800}
+
+.route{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.route b{padding:5px 10px;border:1px solid #819bb3;border-radius:5px;font-size:14px;color:#fff}
+.route b:last-child{background:#e3effc;border-color:#e3effc;color:#173650}
+.route span{color:var(--accent);font-size:20px;line-height:1}
+.target{border-left:3px solid var(--accent);padding:5px 0 6px 17px}
+.target h2{color:#f8df9e;font-size:14px;margin-bottom:5px}
+.target time{display:block;font-size:clamp(24px,2.5vw,33px);line-height:1.25;letter-spacing:-.045em;font-weight:800;white-space:nowrap}
+.target p{color:#e8eff7;font-size:14px;margin-top:5px}
+.target p+p{color:#ccdae7;font-size:13px;margin-top:7px}
+main section[id]{scroll-margin-top:18px}
+
+.work { margin: 22px 0 17px; }
+.title { font-size: clamp(24px, 2.65vw, 32px); line-height: 1.3; letter-spacing: -.045em; margin-bottom: 10px; }
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow: hidden;
+  background: var(--paper);
+  border: 1px solid var(--panel-line);
+  border-radius: 11px;
+}
+.work-grid article { padding: 13px 16px; }
+.work-grid article + article { border-left: 1px solid var(--panel-line); background: var(--raised-surface); }
+.work-grid h3 { font-size: 15px; color: var(--blue); margin-bottom: 4px; }
+.work-grid p { font-size: 15px; }
+.facts { display: grid; grid-template-columns: 1fr 1fr 1.08fr; gap: 10px; margin: 0 0 22px; }
+.facts article {
+  padding: 11px 13px;
+  border: 1px solid var(--soft-line);
+  border-top: 2px solid var(--search-line);
+  border-radius: 8px;
+  background: var(--paper);
+}
+.facts h3 { font-size: 15px; margin-bottom: 3px; }
+.facts p { font-size: 14px; color: var(--muted); }
+
+.finder {
+  padding: 22px clamp(14px, 2.3vw, 25px);
+  background: var(--paper);
+  border: 1px solid var(--panel-line);
+  border-radius: 15px;
+  box-shadow: var(--panel-shadow);
+}
+.finder .title { margin-bottom: 4px; }
+.helper { margin-bottom: 12px; color: var(--muted); font-size: 14px; }
+.search { display: flex; gap: 8px; }
+.searchbox {
+  display: flex;
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  border: 2px solid var(--search-line);
+  border-radius: 10px;
+  background: var(--soft-surface);
+}
+.searchbox:focus-within { outline: 2px solid var(--blue); outline-offset: 2px; background: var(--paper); }
+.searchbox::before, .searchbox::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  pointer-events: none;
+}
+.searchbox::before {
+  left: 15px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--blue);
+  border-radius: 50%;
+  transform: translateY(-57%);
+}
+.searchbox::after {
+  left: 26px;
+  width: 6px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--blue);
+  transform: translateY(4px) rotate(45deg);
+}
+.searchbox input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 10px 12px 10px 41px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: 16px;
+}
+.searchbox input::placeholder { color: var(--muted); opacity: 1; }
+.searchbox input:focus-visible { outline: none; }
+
+.ghost, .shortcut, .filter, .more {
+  padding: 6px 12px;
+  border: 1px solid var(--panel-line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 730;
+}
+.ghost:hover, .shortcut:hover, .filter:hover, .more:hover {
+  border-color: var(--hover-line);
+  background: var(--selected-surface);
+}
+.ghost { min-width: 66px; }
+.shortcuts, .filters, .board-options { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.shortcuts { margin-top: 12px; color: var(--muted); font-size: 13px; font-weight: 650; }
+.shortcuts > span { margin-right: 3px; }
+.shortcut {
+  min-height: 36px;
+  padding: 5px 11px;
+  font-size: 13px;
+  background: var(--raised-surface);
+  border-color: var(--soft-line);
+  border-radius: 20px;
+  color: var(--blue);
+}
+.filters {
+  margin-top: 15px;
+  padding: 8px;
+  border: 1px solid var(--soft-line);
+  border-radius: 10px;
+  background: var(--soft-surface);
+}
+.filter { min-height: 40px; border-color: var(--soft-line); }
+.filter[aria-pressed="true"] {
+  background: var(--solid-action);
+  border-color: var(--solid-action);
+  color: var(--solid-label);
+}
+.board-options { margin-top: 9px; }
+.board-options p { font-size: 13px; color: var(--muted); margin-right: 4px; }
+.results-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 17px 0 6px; }
+.results-bar h3 { font-size: 18px; letter-spacing: -.025em; }
+.results-bar span {
+  padding: 3px 9px;
+  background: var(--raised-surface);
+  border: 1px solid var(--soft-line);
+  border-radius: 20px;
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 720;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+details { margin: 8px 0; border: 1px solid var(--panel-line); border-radius: 10px; background: var(--paper); }
+summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 32px;
+  gap: 12px;
+  align-items: center;
+  min-height: 66px;
+  padding: 10px 14px;
+  border-radius: 9px;
+  background: var(--paper);
+  cursor: pointer;
+  list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+summary:focus-visible { outline-offset: -3px; }
+summary:hover { background: var(--soft-surface); }
+summary::after {
+  content: "+";
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  border: 1px solid var(--soft-line);
+  border-radius: 50%;
+  background: var(--raised-surface);
+  color: var(--blue);
+  font: 600 19px / 1 system-ui, sans-serif;
+}
+details[open] { border-color: var(--hover-line); }
+details[open] > summary { border-radius: 9px 9px 0 0; background: var(--selected-surface); color: var(--selected-ink); }
+details[open] > summary::after { content: "−"; border-color: var(--solid-action); background: var(--solid-action); color: var(--solid-label); }
+.question { display: block; font-size: 17px; font-weight: 760; line-height: 1.43; letter-spacing: -.02em; }
+.category-label {
+  display: inline-block;
+  margin-bottom: 4px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--raised-surface);
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 720;
+  line-height: 1.4;
+}
+.answer {
+  padding: 14px 16px 16px;
+  border-top: 1px solid var(--soft-line);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.72;
+}
+.answer a, .empty a, .foot a { display: inline-block; color: var(--blue); text-underline-offset: 3px; }
+.answer a, .empty a { margin-top: 7px; }
+.more { min-height: 44px; margin-top: 6px; }
+.empty { padding: 15px; border: 1px dashed var(--panel-line); border-radius: 8px; font-size: 14px; }
+.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 0 25px;color:var(--muted);font-size:14px}
+.foot strong{color:var(--ink)}
+@media(max-width:830px){.wrap{width:calc(100% - 36px)}.target{padding-left:12px}}
+@media(max-width:640px){.wrap{width:calc(100% - 26px)}.head-inner{min-height:56px;gap:8px}.brand img{width:84px}.brand{gap:8px;font-size:12px}.brand span{padding-left:8px}.head nav{gap:8px}.head nav a{font-size:12px}.head nav a:first-child{display:none}main{padding-top:14px}.route{margin-top:12px}.route b{padding:3px 8px}.target time{font-size:clamp(23px,7.2vw,29px)}.target p+p{margin-top:5px}.work{margin-top:20px}.work-grid{grid-template-columns:1fr}.work-grid article{padding:9px 12px}.work-grid article+article{border-left:0;border-top:1px solid var(--panel-line)}.facts{grid-template-columns:1fr;gap:6px;margin-bottom:18px}.facts article{padding:8px 11px;border-top:1px solid var(--soft-line);border-left:3px solid var(--search-line)}.facts h3{display:inline;margin-right:6px}.facts p{display:inline}.finder{padding:15px 12px}.ghost,.filter{min-height:42px}.shortcut{min-height:38px}.question{font-size:16px}summary{padding-inline:11px}.answer{padding-inline:12px}.foot{align-items:flex-start;flex-direction:column;gap:3px}}
+@media(max-width:340px){.brand span{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.head-controls{display:flex;align-items:center;gap:17px}
+.theme-toggle{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:5px 9px;background:var(--paper);color:var(--blue);border:1px solid var(--line);border-radius:7px;font-size:13px;font-weight:750;white-space:nowrap}
+.theme-toggle:hover{background:var(--tint)}
+.switch-track{position:relative;display:inline-block;width:27px;height:15px;border:1px solid #728da3;border-radius:20px;background:#e2ebf3}
+.switch-track::before{content:"";position:absolute;top:2px;left:2px;width:9px;height:9px;border-radius:100%;background:#275776}
+.theme-toggle[aria-pressed=true] .switch-track{background:#234f74;border-color:#6788a3}
+.theme-toggle[aria-pressed=true] .switch-track::before{left:14px;background:#f6d58a}
+.route .platform{display:inline-flex;align-items:center;gap:8px;padding:5px 9px 5px 5px;min-height:40px}
+.route .app-icon{display:grid;place-items:center;width:50px;height:50px;flex:0 0 50px;border-radius:9px;background:#fff}
+.route .app-icon img{display:block;width:44px;height:44px;object-fit:contain}
+.route .route-arrow{font-size:21px}
+:root[data-theme="dark"]{color-scheme:dark;--page:#101b27;--paper:#172736;--ink:#e9f1f7;--muted:#b4c5d5;--navy:#102b46;--blue:#a5d4f4;--accent:#f7d178;--tint:#21374b;--line:#3a5063}
+[data-theme="dark"] :focus-visible{outline-color:#96c9f1}
+[data-theme="dark"] .brand img{background:#fff;padding:2px 5px;border-radius:5px}
+[data-theme="dark"] .theme-toggle{color:#d1e7f8}
+
+@media(max-width:640px){.head-controls{gap:8px}.theme-toggle{min-height:38px;font-size:12px;gap:5px;padding:3px 6px}.switch-track{width:25px}.theme-toggle[aria-pressed=true] .switch-track::before{left:12px}.route .platform{min-height:36px;gap:6px}.route .app-icon{width:42px;height:42px;flex-basis:42px}.route .app-icon img{width:38px;height:38px}}
+
+/* Home and detail views share the employee guide's color and control system. */
+.shell-links{display:flex;gap:4px;align-items:center}
+.shell-links a{border-radius:6px;padding-inline:9px}
+.shell-links a[aria-current=page]{background:var(--tint);color:var(--ink)}
+.jump:focus{outline:0}
+.page-head{border-bottom:1px solid var(--line);padding:11px 0 15px;margin-bottom:16px}
+.page-head h1{font-size:clamp(29px,4vw,43px);color:var(--ink)}
+.page-head p{color:var(--muted);margin-top:5px;font-size:15px}
+.content-links{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 17px}
+.content-links a{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:6px 10px;font-size:14px;font-weight:700;text-decoration:none;color:var(--blue)}
+.content-links a:hover{background:var(--tint)}
+
+.plan-block {
+  scroll-margin-top: 18px;
+  margin-top: 20px;
+  padding: 20px 22px;
+  background: var(--paper);
+  border: 1px solid var(--panel-line);
+  border-radius: 14px;
+  box-shadow: var(--panel-shadow);
+}
+.plan-block h2 {
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--soft-line);
+  font-size: clamp(23px, 2.4vw, 31px);
+  line-height: 1.25;
+  letter-spacing: -.045em;
+}
+.plan-block h3 { color: var(--blue); font-size: 16px; margin-bottom: 4px; }
+.plan-intro, .plan-muted { color: var(--muted); font-size: 15px; }
+.plan-grid, .roadmap {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--grid-line);
+  border-radius: 9px;
+}
+.plan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 12px; }
+.info-cell { padding: 14px 16px; }
+.info-cell:nth-child(2n) { border-left: 1px solid var(--grid-line); }
+.info-cell:nth-child(n + 3) { border-top: 1px solid var(--grid-line); }
+.info-cell:nth-child(2), .info-cell:nth-child(3) { background: var(--soft-surface); }
+.info-cell p, .plan-list li { font-size: 15px; line-height: 1.66; }
+.roadmap { margin: 13px 0 0; padding: 0; list-style: none; }
+.roadmap li {
+  display: grid;
+  grid-template-columns: minmax(145px, .9fr) minmax(128px, .8fr) minmax(0, 2.8fr);
+  font-size: 15px;
+}
+.roadmap li + li { border-top: 1px solid var(--grid-line); }
+.roadmap li:nth-child(2n) { background: var(--soft-surface); }
+.roadmap li.target-row {
+  background: var(--selected-surface);
+  color: var(--selected-ink);
+  box-shadow: inset 4px 0 var(--solid-action);
+}
+.roadmap li > strong, .roadmap li > span {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 12px 13px;
+}
+.roadmap li > * + * { border-left: 1px solid var(--grid-line); }
+.roadmap li > strong { color: var(--blue); font-variant-numeric: tabular-nums; }
+.owner{border-top:1px solid var(--line);padding:8px 0;font-size:14px}
+.plan-rule {
+  margin-top: 12px;
+  padding: 10px 13px;
+  border-radius: 7px;
+  background: var(--soft-surface);
+  color: var(--muted);
+  font-size: 14px;
+}
+.owner:first-of-type{margin-top:5px}
+.plan-block .subheading{margin-top:13px}
+.plan-list{padding-left:19px;margin:6px 0}
+.plan-list li+li{margin-top:4px}
+.plan-source{color:var(--muted);font-size:13px;margin-top:9px}
+.plan-source a{color:var(--blue);text-underline-offset:3px}
+.cross-link{display:inline-block;margin:6px 0 2px;padding:6px 9px;border:1px solid var(--line);border-radius:6px;color:var(--blue);font-size:14px;font-weight:700;text-decoration:none}
+.cross-link:hover{background:var(--tint)}
+.faq-lead{margin-bottom:15px}
+.plan-block[id]{scroll-margin-top:16px}
+@media (max-width: 860px) {
+  .roadmap li { grid-template-columns: minmax(122px, .9fr) minmax(108px, .8fr) minmax(0, 2.8fr); }
+}
+@media(max-width:640px){
+.head nav{gap:0}.head nav a:first-child{display:grid}.shell-links a{padding-inline:5px}.brand span{display:none}.head nav a{font-size:11px}
+.plan-block{padding:13px}
+.plan-grid{grid-template-columns:1fr}
+.info-cell{padding:12px}
+.info-cell:nth-child(2n){border-left:0}
+.info-cell + .info-cell{border-top:1px solid var(--grid-line)}
+.roadmap li{grid-template-columns:1fr;gap:2px;padding:11px 13px}
+.roadmap li > strong,.roadmap li > span{padding:0}
+.roadmap li > * + *{border-left:0}
+.page-head{padding-top:5px}.page-head p,.plan-intro{font-size:14px}
+}
+@media(max-width:365px){.brand img{width:66px}.head-controls{gap:3px}.shell-links a{padding-inline:3px}.theme-toggle{font-size:11px;padding-inline:4px}}
+.board-status+.board-status{border-top:1px solid var(--line);margin-top:6px;padding-top:6px;color:var(--muted)}.board-status strong{color:var(--blue)}
+/* Landing page */
+
+:root[data-active-view="home"] body {
+  min-height: 100svh;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 6% 8%, #d9e9f7 0%, transparent 54%),
+    radial-gradient(ellipse at 101% 21%, #e0f0e9 0%, transparent 52%),
+    radial-gradient(ellipse at 72% 112%, #e8edf8 0%, transparent 51%),
+    linear-gradient(152deg, #f6fafc, #fafbfd 72%);
+  --backdrop-dot: #4c7ba32b;
+}
+:root[data-active-view="home"][data-theme="dark"] body {
+  background:
+    radial-gradient(ellipse at 6% 8%, #1c3654 0%, transparent 55%),
+    radial-gradient(ellipse at 101% 21%, #1a353c 0%, transparent 52%),
+    radial-gradient(ellipse at 72% 112%, #1f2e46 0%, transparent 51%),
+    linear-gradient(152deg, #142231, #101b27 72%);
+  --backdrop-dot: #a2c3db32;
+}
+[data-active-view="home"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(circle, var(--backdrop-dot) 1px, transparent 1.5px);
+  background-size: 23px 23px;
+  mask-image: radial-gradient(ellipse at 50% 47%, transparent 23%, #000 92%);
+}
+[data-active-view="home"] .head { background: transparent; border: 0; }
+[data-active-view="home"] .head-inner { width: min(920px, calc(100% - 56px)); min-height: 92px; }
+[data-active-view="home"] .brand img { width: 162px; background: #fff; padding: 4px 7px; border-radius: 8px; }
+[data-active-view="home"] .head-controls,
+[data-active-view="home"] .foot { display: none; }
+[data-active-view="home"] main { padding-top: 0; }
+.landing {
+  display: grid;
+  align-content: center;
+  width: min(920px, 100%);
+  min-height: min(700px, calc(100svh - 92px));
+  margin-inline: auto;
+  padding: 34px 0 70px;
+}
+.landing-intro { text-align: center; margin-bottom: clamp(25px, 4.25vw, 53px); }
+.landing h1 { font-size: clamp(33px, 5.2vw, 66px); letter-spacing: -.061em; }
+.landing .route { justify-content: center; gap: 10px; margin-top: 17px; }
+.landing .route b { background: var(--paper); border-color: var(--line); color: var(--ink); }
+.landing .route-arrow { color: var(--blue); }
+.home-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.home-choice {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 13px;
+  align-items: center;
+  min-height: 144px;
+  padding: clamp(19px, 2.6vw, 27px);
+  border: 1px solid transparent;
+  border-radius: 20px;
+  text-decoration: none;
+  box-shadow: 0 8px 20px #17325114;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.choose-plan { background: linear-gradient(140deg, #153653, #1a476b); color: #fff; border-color: #315672; }
+.choose-faq { background: linear-gradient(140deg, #fff, #f0f8f7); color: #193f44; border-color: #bacece; }
+.choose-faq:hover { border-color: #588e8e; }
+.home-choice:hover { box-shadow: 0 13px 25px #17325125; transform: translateY(-3px); }
+.home-choice:focus-visible { outline-offset: 4px; }
+.choice-text strong { display: block; font-size: clamp(21px, 2.5vw, 30px); line-height: 1.25; letter-spacing: -.045em; }
+.choice-text small { display: block; margin-top: 6px; font-size: 14px; color: #d7e8f8; }
+.choose-faq small { color: #47646a; }
+.choice-symbol, .choice-arrow { display: grid; place-items: center; line-height: 1; }
+.choice-symbol {
+  width: 45px; height: 45px; border-radius: 12px;
+  background: #ffffff19; color: #edf7ff; font-size: 24px; font-weight: 800;
+}
+.choose-plan .choice-symbol::before {
+  content: ""; display: block; width: 18px; height: 17px;
+  border: 2px solid currentColor; border-top-width: 5px; border-radius: 3px;
+  background: linear-gradient(currentColor,currentColor) center 45% / 8px 1px no-repeat,
+    linear-gradient(currentColor,currentColor) center 75% / 8px 1px no-repeat;
+}
+.choose-faq .choice-symbol { background: #e0f0ed; color: #225f5b; }
+.choice-arrow { width: 35px; height: 35px; border-radius: 100%; border: 1px solid #ffffff52; font-size: 18px; }
+.choose-faq .choice-arrow { border-color: #a7c3bd; color: #205e5a; }
+[data-theme="dark"] .choose-plan { border-color: #597d9b; }
+[data-theme="dark"] .choose-faq { background: linear-gradient(140deg, #1d393e, #234f50); border-color: #5a8986; color: #edf8f6; }
+[data-theme="dark"] .choose-faq small { color: #c7dfda; }
+[data-theme="dark"] .choose-faq .choice-symbol { background: #2b5758; color: #e3f6ef; }
+[data-theme="dark"] .choose-faq .choice-arrow { border-color: #83a6a3; color: #e3f6ef; }
+.plan-heading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, .52fr); align-items: center; gap: 17px; }
+.plan-heading .target { border: 1px solid var(--panel-line); border-left: 4px solid #388083; border-radius: 5px 10px 10px 5px; background: var(--paper); padding: 12px 14px; }
+.plan-heading .target h2 { color: var(--blue); }
+.plan-heading .target time { font-size: clamp(22px, 2.8vw, 30px); }
+.plan-heading .target p { color: var(--muted); font-size: 13px; }
+@media (max-width: 720px) {
+  [data-active-view="home"] .head-inner { width: calc(100% - 34px); min-height: 74px; }
+  [data-active-view="home"] .brand img { width: 128px; }
+  .landing { width: min(100%, 485px); min-height: calc(100svh - 74px); padding: 28px 3px 45px; }
+  .home-nav { grid-template-columns: 1fr; gap: 10px; }
+  .home-choice { min-height: 108px; padding: 15px; border-radius: 16px; }
+  .choice-symbol { width: 39px; height: 39px; border-radius: 9px; }
+  .choice-arrow { width: 30px; height: 30px; }
+  .choice-text small { font-size: 13px; margin-top: 3px; }
+  .plan-heading { grid-template-columns: 1fr; }
+}
+@media (max-width: 360px) {
+  .home-choice { gap: 9px; padding-inline: 11px; }
+  .landing h1 { font-size: 30px; }
+}
+@media (prefers-reduced-motion: reduce) { .home-choice { transition: none; } .home-choice:hover { transform: none; } }
+/* Keep the page links within reach while reading. */
+[data-active-view="home"] .section-dock { display: none; }
+.section-dock {
+  display: grid;
+  gap: 5px;
+  padding: 7px;
+  border: 1px solid var(--panel-line);
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: var(--panel-shadow);
+}
+.section-dock a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  min-height: var(--nav-height);
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 750;
+}
+.section-dock a:hover { background: var(--raised-surface); }
+.section-dock a[aria-current="page"] {
+  background: var(--solid-action);
+  border-color: var(--solid-action);
+  color: var(--solid-label);
+}
+.section-dock a[aria-current="page"]::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+}
+.section-dock a:focus-visible { outline-offset: -3px; }
+@media (min-width: 1000px) {
+  :root:not([data-active-view="home"]) #content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 186px;
+    column-gap: 20px;
+    width: min(1280px, calc(100% - 56px));
+  }
+  #content > [data-view], #content > .foot { grid-column: 1; }
+  .section-dock {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: start;
+    position: sticky;
+    top: max(18px, calc(50svh - var(--nav-height) - 10px));
+  }
+}
+@media (max-width: 999px) {
+  :root:not([data-active-view="home"]) { scroll-padding-bottom: calc(82px + env(safe-area-inset-bottom)); }
+  :root:not([data-active-view="home"]) #content { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .section-dock {
+    position: fixed;
+    z-index: 3;
+    inset: auto max(12px, calc((100% - 460px) / 2)) calc(9px + env(safe-area-inset-bottom));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 5px;
+    box-shadow: 0 4px 24px #0b213b28;
+  }
+  .section-dock a { justify-content: center; min-height: 44px; font-size: 13px; white-space: nowrap; }
+}
+</style><script>
+(() => {
+  let choice;
+  try { choice = localStorage.getItem("dongoh-employee-appearance"); } catch {}
+  const hasPreference = choice === "light" || choice === "dark";
+  document.documentElement.dataset.theme = hasPreference ? choice :
+    (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+})();
+</script></head><body><a class="skip" href="#content">본문으로 건너뛰기</a><header class="head"><div class="wrap head-inner">
+<a class="brand" href="#home"><img src="data:image/jpeg;base64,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" alt="동오정밀"><span>총무팀 전산담당</span></a>
+
+<div class="head-controls">
+ <nav class="shell-links" aria-label="첫 화면"><a href="#home" data-nav="home" aria-current="page">홈</a></nav>
+ <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" hidden><span class="switch-track" aria-hidden="true"></span>다크 모드</button>
+</div>
+</div></header><main id="content" class="wrap">
+<nav class="section-dock" aria-label="전환 안내 메뉴">
+  <a href="#plan" data-nav="plan">그룹웨어 전환 계획</a>
+  <a href="#faq" data-nav="faq">직원 FAQ</a>
+</nav>
+<section id="home" class="landing" data-view="home" aria-labelledby="home-heading">
+  <div class="landing-intro">
+    <h1 id="home-heading" class="jump" tabindex="-1">메일플러그 전환 안내</h1>
+    <div class="route" aria-label="크루웍스에서 메일플러그로 전환">
+      <b class="platform"><span class="app-icon"><img src="data:image/x-icon;base64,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///////////////////////////5///s5f//5LH////////////+5OT/7Lyg/+ashP/02c//7cSt/+KVbP/fm3H//8ip///////////////////////////////s//Df5f/chUr/4p53//fd0f//rn7//9+l////////7ev//+bV//+pa/////////////Tj7v/lqYv/3JBn9N6Ta5EAAAAAAAAAAOq/mgTrwJu767+c+PPGof///+X/mHpr/zw1M/9EPz7/Q0BA/0ZEQ/8JDhf/1dPL//////82IBH/UURA/2Zrb////////Oba/+/Gsf/03ND/8dDB/+/Fsv///tr/x6KT/zIqJ/9HQT7/Pj5A/0dDRf8ZHyf/iYuL///22v/ovKX/78Wx///66P9YMyD/Qi8h/z08Qf//////8eLW/yEAAP9GPTn/iYuO////7v/pspP/35dp9uGdeLcAAAAAAAAAAOu+mQvsvpnt78Ge///auv///+T/BgEA/wAAAP8AAAD/AAAA/wAAAP8AAAD/opSF//////8AAAD/AAAA/wAAAP////////To/+/Yyf/03tL/9t3R///26v//////WFRR/wAAAP8AAAD/AAAA/wAAAP8AAAD/HRUQ////6v/tzb7/+9fG////8f8AAAD/AAAA/wAAAP//////1dHN/wAAAP8AAAD/AAAA///////yyqz/5KN79+KigdEAAAAAAAAAAOu9mAzoupb//96x/8mdgf8AAAD/AAAA/woIBv/////////n///hvf///PH////z///Qrf8AAAD/AAAA/wAAAP///////9rK/+i8of/03ND//+TS//O3kP8AAAD/AAAA/wAAAP/////////h//+lbv//7Nr//smx/+iceP/gnXr//9+6//////8IBAj/AAAA/wAAAP///////9jG/wAAAP8AAAD/SkQ7////////8t3/7s/E9+KheOIAAAAAAAAAAOy8lw/pt5X//+y3/cykh/8AAAD/AAAA/wkIBf////////LQ///Usv///fD////p//W8l/8AAAD/AAAA/wAAAP///////de+/+i3nf/z3dD//+/Y//++lv8AAAD/AAAA/wAAAP/////////5///o1P////////X2//zOtv//1Lv/0KaT/2JXU/8AAAD/GBUR/6yWjf9wYlr/eGhd/6aThv8AAAD/AAAA/3VnZv/07+b//+Hc++Okd/EAAAAAAAAAAOy7lxXptpT//+O2/9yxj/8AAAD/AAAA/wAAAP//////+da7/+zHqv/y28////rk//rLqv8AAAD/AAAA/wAAAP///////+TQ/+6/ov/03dT///Ti///Us/8AAAD/AAAA/wAAAP////f//////////P/////////////47///////g3x8/wAAAP8AAAD/hXFp//////8AAAD/AwIA//////8wLST/AAAA/wAAAP+8u7H//+3b/uKlgPkAAAAAAAAAAOy7lxPptpT//+m6/+C3mv8AAAD/AAAA/wAAAP///////+re//LWvv/y2cn////7///s3/8AAAD/AAAA/wAAAP////////////rp5P/y3Mv///ru////8/8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP//////0NDT/wAAAP8AAAD/X1tb//////8AAAD/LCsv//////8hICH/AAAA/wAAAP/j2NX////n/uSwi/kAAAAAAAAAAOu8lhHpuZP//+q3/9Otj/8AAAD/AAAA/wkHBv/////////8///45////O3////////37/8AAAD/AAAA/wAAAP9HTE3/2tLH/////////vX///////////8AAAD/AAAA/wAAAP+CdXH/kZaR/4l9df8AAAD/AAAA/wAAAP//////08Oy/wAAAP8AAAD/YV5c//////8AAAD/AgAA//////8dFxX/AAAA/wAAAP/f397////o+eWujvAAAAAAAAAAAOy9lg3qupP//9io/8mfgP8AAAD/AAAA/woEBf//////////////////////////////8P8AAAD/AAAA/wAAAP8AAAD/Wjoo////9/////////////////8AAAD/AAAA/wAAAP////////////////8AAAL/AAAA/wAAAP//6L7/xJh+/wAAAP8AAAD/W1ZT////9v8AAAD/AgAA////3f8UCQT/AAAA/wAAAP/f1s/////y+OWwit4AAAAAAAAAAOy9lgzsu5bv7ryX///Sp///9MP/AwAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/on5o///1yf8AAAD/AAAA/wAAAP//////WUU6/wAAAP8AAAD/Sz81////9///////UUU4/wAAAP8AAAD/AAAA/wAAAP8AAAD/JxcN////4P///+X/eldG/wAAAP8AAAD/CAAA////4//55N3///Dc///yx/8AAAD/AAAA/wAAAP+1kHn//+e/+ea2l70AAAAAAAAAAOy8lgbtvJbA7LyV+fTCnP///9//moFs/zwyLv9BNzL/QTYy/0Y6NP8HAgT/0bGc////5f9IQUP/UEpE/2xfWv//////wbKm/xMVF/8REg7/oY6K////////////0r62/zYwMv9KQ0L/Pjgz/0lAQf85OTf/tKKW/////////+n/w6ab/zc1Mf9JP0X/jH1y///u0f//9+n///js///nz/9zZ13/TkQ//z00Mf/bsZn//9Ox9Oq/n5kAAAAAAAAAAOu8kwbsvpaE7b6X8O3Bmv/uwaL///nO///////////////////////////////9///35////////////////////fX///////////////////////3u5//77eb///////////////////////////////////////fo4//36OD///////////////////////rl3P/14dP/9N/R//rj2P//////////////////48f/7sqy8u7Hq2sAAAAAAAAAAAAAAADqv5c67bqQ8O27kf/tu5L/8set//XMrf/wwZz/88Gb//XKqf/74dP/9tfB//HKqP/2zKj/++PU//7z6//76uL/++vf//3t4v//9O//++/k//fk2f/35dj/++3h//zw6f/75Nj/+t/R//ng0//97uf/+uni//Xe0f/118j/9tvN//nl1v/1z7r/8Mer/+/MsP/34dH/9tzO/+7Gqv/vx6f/8cqy//PRvP/wyK3/78Sl8u3HqCEAAAAAAAAAAAAAAAAAAAAA7LmOzey5kP/suI388Map//HLrf/uvpb/7ruS/+7Eof/249P/89G4/+/Eo//wxZ//9uPS//z08f/76uH/+uvd//nq4P/68/D/+u/l//jl2f/45Nb/+u3k//nx7P/35Nj/9t/Q//Tg0//67+v/+evj//Xezf/22cb/9+DP//fo3P/yzLL/8MOo//DHrP/24dL/9d3O/+/Cov/sw6P/8Mmv//LSvvzwyqz/7sWk1gAAAAAAAAAAAAAAAAAAAAAAAAAA7LmOlO25kP/uvJD/8Mam//LKrP/uwJn/7r2V//LFo//34tL/9dS5//LIo//zy6j/+OXW//z38//78Of/++7i//vv5//89fL/+/Hq//nr4P/5697/++/q//v17//66N//+eXZ//np3f/88+z/+u3n//jj1v/44NP/+ebZ//nq4f/01bz/8c2v//HMsv/34tT/9tzO//DKq//vya3/8s60//LVv//xzLD/78SmoAAAAAAAAAAAAAAAAAAAAAAAAAAA7LqRT+2+lcTuv5j/8MSg//HKrP/zz7T/8tS6//XZxP/2387/+ODP//jk0P/55Nr/+e7p//328P/89fH//Pjx//z28v/89/T//Pbx//308f/99PH//PTw//v48P/79PD/+vXs//vx7//79vH/+/Pt//zz7P/88er/+u3n//np3//459n/9+XY//fj1v/359f/9uTT//Tdzf/z2sf/89jA//PTvv/xz7bX8MuxYQAAAAAAAAAAAAAAAAAAAAAAAAAA6ryUB+y8km/uvJb/78Ke//DHpP/xyar/88yw//PRuv/13sz/99nH//fYw//228j/+ezj//v18f/78uv/+/Tq//zz7v/89/P//Pbw//z07v/89O7//PTw//z19P/89e7/+/Tr//vy7f/89fL//PTu//vx6v/77+n/+u3l//nr3v/34tH/997O//bezf/35NT/9uHP//TXwv/z1cD/89K7/vLRuv/y0Ll58dK5EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOy4jRTtuYvs7r+Y/+/AnP/vvZL/7bqK/++/mf/12cj/8c2r//G+lf/vvpH/9+HS//z28P/77N//+uze//vu4f/89e7//PLq//ru4f/67uL//fPs//v28//77+f/+uvh//vs4//79fH/+/Lr//rt3//55df/+ejb//rp3P/10Lf/88mn//LLrP/338z/9drJ//LJpv/xyKn/8smt//LRt/7y0LYZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADstold7b6V/+28lv/uuo//7reM//DBlv/11sL/8sqn//C6lP/uvY7/99zH//z07f/66N3/+era//rq4P/79/D/+/Lp//rq3v/66uD/+/Lr//v19P/77+P/+urg//vu4//79fH/+/Tt//rr4v/55NT/+eXY//rn3P/z0bP/8cin//HLq//23cn/9NrF//HHpP/wxqb/8cqp//LPtHcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/8+kr++8lP/vvZT/772U//DGov/007r/8s6w//PHp//yy6T/997J//rv6P/77ub/+u/m//vv5//89e7//PPr//vx5v/78Of//PTs//z28//88un/+/Ho//zy6//89vD//Pbw//vx7P/56dz/+efY//jk1//22cP/9NW7//TUu//32sb/9de+//LNrf/xzKv/8sipufPVuQwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA3KqDM//ar7buvpr/8cWh//LIq//xzrL/9NW7//baw//22sr/9+LV//ns4f/69O3//PXz//v08P/79e///PXu//338f/99fL//Pbv//z28P/89fH//ffz//z48v/89vH//Pjy//v29P/78Oj/+era//fj0f/44tP/9+LP//bdzP/128P/9NW7//PUt//y0rXD8MuxPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//oCTttI+87bqP/++/l//xy6z/8cWj/+/Blv/wv5X/9de8//nm2f/45dT/+efa//ru5P/78+//+/Do//ru4P/67eD/+/Hp//z08P/77uX/+u3h//vw4//89PD/+/Hr//nn2P/12L3/99vG//fgzf/1z7P/8cqn//LJqf/z0rX/89G0//LGpcXvwpwnAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/m1E75rWLuu67kP/wxKL/7r6Y/+23i//utYT/886w//fgz//2173/99zI//np3P/89O3/+u7k//fm2P/35tr/+u/k//v17//66d7/+efb//rr3v/79e3/++zi//bawv/wzqr/9dO5//fcyv/zx6L/7b2a//HCm//yy67/8tC0xe+8lz0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA6bWLJ++8kavwxJv/8L6V/++4jf7wuY3+8syq//TWwP/10LT/99jB//nm1//68ur//O/l//nm2v/55tn/+/Dl//v17P/66d7/+efb//rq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rP/449X/8cuw/wAAAP8AAAD/+enf//DGrv/34dT/7sKp/wAAAP8AAAD/9+TZ//fj2P/78Ov/9uLW//bh1f8AAAD/AAAA//bg0/8AAAD/9uDT/wAAAP8AAAD/9uHU/+izkvkAAAAAAAAAAO29mPjvw6D/AAAA/wAAAP/78ur/9+LS//jk1v/45tj/AAAA/wAAAP/89e///PTv//fk1//349j/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/+/Hs/wAAAP8AAAD/+/Hr/wAAAP/67+n/AAAA/wAAAP/4593/672f+QAAAAAAAAAA7b6X4+6+mf8AAAD/AAAA//np3f/66t///fXv//rs4f8AAAD/AAAA/wAAAP/00r3//fby//rt5v8AAAD/AAAA//nr4//56uH/AAAA/wAAAP/uw6n/AAAA/wAAAP/35dv/AAAA/+y+of8AAAD/AAAA//fl2f/ru5zmAAAAAAAAAADtvZe+7ryW/+/Am/8AAAD/AAAA/wAAAP8AAAD/88+z/wAAAP8AAAD/9drH/wAAAP8AAAD/9t/R//Xczf8AAAD/AAAA/wAAAP8AAAD/8M65/+/Hr/8AAAD/AAAA/+7Fqv/239L/7cOn/wAAAP8AAAD/7cGj/+2+nsMAAAAAAAAAAO2+l4rvwJr/8cin//TTt//128T/+OHO//nk1P/559j/+eja//rt4//88+3//PPt//zy7P/78ev/+/Dq//rv6f/67uj/+u7m//rt5v/57OP/+Ojd//jk2P/35Nf/9+PW//fi1P/239D/9dvJ//TVwP/xzbT/78irlAAAAAAAAAAA67+XSO67kv/uvZb/88+y//DEoP/xx6X/+OPS//TOsP/00bT//PLq//vt4//67OL//PTv//no3f/559v/+/Ls//jk2P/34tb/+/Dq//fh1P/22sn/+Ofa//LOtf/xzLP/+OPV//DJrv/wya3/89S+//DHqf/tyKlIAAAAAAAAAADpxaEL7rqR0u69lP/yzK3/78Kc//HEof/44M7/88ur//XSt//89O3//PDm//vv5f/99vH/+uzi//rr4f/89O//+uje//no3P/88+3/+eba//ji0//66d7/89C4//LPtv/45Nb/8cyx//HLr//01L3/8Mir1O3RtgkAAAAAAAAAAAAAAADtvZV278Ca//HIpv/00LT/9djA//feyv/54tD/+efY//zz7P/99/H//ffy//338//99/L//fby//328f/89vH//PXw//z08P/89O///PLs//rq3v/56Nv/+ebY//jk1P/3387/9drE//PTu//y0biA7///AQAAAAAAAAAAAAAAAOu7kRTtuo/M8MOf/+++lv/wwJn/9trE//LFov/zzK3//PLp//vt4v/77uP//ffx//zv5v/88Of//ffz//zw5v/77+X//fbx//vu4//66Nv/+urd//TSt//z0LT/+OLQ//LNsP/yy67/89G40+/KrBQAAAAAAAAAAAAAAAAAAAAAAAAAAO65jlTvv5f/77uS/+++lv/11bz/8cOd//LGov/77uP/++zg//vt4f/99vD/++7j//vv5P/99/L//O/l//zv5v/99/L//O/m//nl1f/659n/9NG0//PPsf/33sr/8sys//LKqf/00bVhAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAO+9lYbwwZr/8sem//PPsv/21r3/99vE//ro2v/89O7//PXv//317//99vD//fbw//328P/99vH//fbx//328f/99vH/++3h//nk0//44c7/993J//bYwP/00rb/88+zjf769wIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8cOfCe64jY7uuo//8sin//C+lf/wv5j/+OHN//jgzf/66t3//PTu//rr3//67OD//fXv//vs4f/77eH//fXv//nk0//11Ln/+N7K//PIp//xx6T/9NG1//HEoY7xw54GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA7raKBu64jH/xwpz/8LuS//C9lP/1173/9tS6//nk1P/88+v/+urd//rq3v/89O3/+uvf//rr3//88ej/9tnC//PLq//22L//8sWh//LEoP/zza+P8MGbBgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/fXvAfHBm1zxwZvR8cWh//PMq//22cH/+ePS//rs4P/88ej//PHp//zy6f/88ur/++7i//nm1//33sr/9dS5//TPsv/0za7U9M6wZf77+AIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAO+4jBLvuY1w8sek1fHFof/0za7/997K//faxP/33cj/+efY//fbxf/21r3/99vF//PJp//yw57Q88ytg/C/lxIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD328QO88urP/TOr4L22cHC9dS64PbWvff33cj49tW74PXTuLj22sKT9M6wP/TNrgf///8CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////Af///wL///8C////Av///wP///8C////Av///wL///8BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP////H/4AHA/4AAAP8AAAP8AAAH+AAAB/gAAAPwAAAD4AAAAeAAAAHAAAAAwAAAAMAAAADAAAAAwAAAAMAAAADAAAAAwAAAAMAAAADAAAAAwAAAAMAAAADgAAAA4AAAAfAAAAP4AAAD+AAAB/wAAA/+AAAf/4AAf//gAP//+AP/KAAAABgAAAAwAAAAAQAgAAAAAABgCQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANVtPQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMM7AP/ENgDvAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA1HhDOt+Zc9vYhVP/03RB/9VwOv/PXib/xkoK/81bIP/KURLi0nRFDgAAAADDOgD7x0gB/8lGAP/YtDrJAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAM9nMV/VdUP/3JFn/9R5R//ZjmL/03JC/8lZGv/MXCL/yVIR/8tKC//GOQD/y1EU/8tJDP/EQgD/yFIE/8pdC/0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA2X1Is+Kmg//ioHr/5rGV/+Wylf/tw67/67yi/+m4oP/em3f/1XRA/9Z3R//RYSb/y1kc/8ZLAP/HTwD/x1IB/8dIAJQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADTdzyt4Jtv/+awkP/QazH/6Lid/85nLP/os5f+03hG/s9eIv/bf1T/wzQA/duMYf++KAD/1XdC/70sAP3BQQD/w0gA/8ZHAIAAAAAAAAAAAAAAAAAAAAAAAAAAAN6Xbz3svaL/6Lqd/+zFsP/mqYr/9NrQ/uu5of724NT/8c67/+azmP/swq3/6rOW/+3BrP3joH3/5aqO/tuIWf/Tdjn/0HAv/9d8Sv8AAAAAAAAAAAAAAAAAAAAAAAAAAOizkP/rwaH/5KJ2//HMs//bh1f++uvn/9mBUv/vzLv/4Zhy/96NZP/mrI3/y1QX/+u9pP/COAD/6bWb/8xOD//dimT/2HlP/9d3Sf/Sb0CzAAAAAOy4lRkAAAAA5KB6gvHIqv/pvaP/362M/+rKu/7jp4P/9ODd/+Gifv/w1sT/6bmg/+Cce//jtJ//25d3/+vHuf/dkWr/8NLA/9eQbf7kq4//25l3/9WQZ//djWT/AAAAAAAAAAAAAAAA78Gc9+/Do///9tn///LL////8v//wZr///vl/+mnhf/wy7j/6LGT/+ulgv//7dP//8+m///03f/dgVL/+dTG//+qfP//zK/+/7KF//6rff/hoXv/2n9NSAAAAAAAAAAA/9Oq////2P++raX/m5iZ/8XP2f//4sj/v7q3////+f/3y7X//86z///kvf+5rqf/koV+/7nJ1///zKz/+8ap/6hkPv//////0Ilk/+js8P//3L7/2XtJswAAAADluZMs//vO/yIVFP8AAAD+JhoQ/nFdTv9vX1X/AAAA////////7dv//////wcPF/8AAAD/OSET/z8kGP//9cv//////wAAAP/BtbH/AAAA/gAAAP//////yHpT3QAAAADzu5RM///U/wAAAP9VWVz///////////99Uzn/AAAA////////38H//+/K/wAAAP+glo//////////////////AAAA/xoVE/+gjoP/uKmg/wAAAP/Izs///961/gAAAADzupNM///b/wAAAP9VWFz///////////+Pi4X/AAAA//Lv7f///////////wAAAP8AAAD/TlVX/wAAAP+0sbT/AAAA/2Rmaf9LUVj/5dTK/wAAAP+QkZj////l/wAAAADpuI8t//LC/x0NAP8AAAD+JjQ1/m10df93YE//AAAA/ywRAP8AAQD//////yMTDf8AAAD/h4eA/wAAAP//9cf/AAAA/wAAAP/w5NL/2Jdx/gAAAP9wYVn////U1gAAAAAAAAAA/8qi////3v+9pZb+moZ7/7+mm////ej/0sjB//////+GgYL////2//////+7s63/nI+L///z6v//////1ca+/+PMvf///////////8Cto//zyrD//9e2kgAAAAAAAAAA7rWI9/C7lP//+dL//+uz////////xpH/////////9P////////vu///s3v/////////////////+zrv////////UqP/32cj+98eo///ryP//4Mj/AAAAAPCugRAAAAAA67WJWO2/lf/ux67/7cmu//bi1/721r//9vPx///89//48e//+/Xy//7z8f/38Or/9uri//fz8v//8uv/9uzk//HWx/757eT/9d3M/+vPuv/x0Lr/AAAAAAAAAAAAAAAAAAAAAOy4j//vwJv/772V//feyv/utIj+/PPp//zv5//88+n/++/r//3z7P/79fD//O7k//z69P/76t//++3k//HGpf/44c//9dS7//LLr//02sNGAAAAAAAAAAAAAAAAAAAAAO67kBftuo3/7raM//baxP/vt4//+eze/vz38/799+z/+/Lq//vz6//99PL/++7k///9//788+n+++nc//HMrf/34Mz/882q/+20hvQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADuupFX772X//HQsf/yw6H/9+TU//rx6v/89/T//PHm/vfy6f/+8vD/+/Dm/v/////44tL/+uLS//PRtf/y07v/88ys/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA7q+CTfDEn//qpXD/8c2v//bVu//79vP/++/m//rs4f/89e3/++3g//349P/vwJr/9NO4/+6zh//wv5r/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC1iQ3vxaXo8cil//TQtP/45df/+vLq//3y6f/8+PD//Ovg//bi0//yz7H/9M2z//jWuIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8MejJ+25jZrz0rP08s2v//LQuv/21r//8cag//PVvdfvsH1aAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOmgYgkAAAAAAAAAAAAAAAAAAAAA8dW3QfjTu1311r5R9dS2HQAAAAAAAAAAAAAAAP/tzgsAAAAAAAAAAAAAAAAAAAAAAAAAAP3/+QD/ACEA/AADAPgAAwDwAAMA4AADAOAAAQBAAAEAwAAAAMAAAACAAAAAgAAAAIAAAACAAAAAwAAAAMAAAQBAAAEA4AABAOAAAwDwAAcA+AAPAPwAHwD/AH8A/eHfACgAAAAQAAAAIAAAAAEAIAAAAAAAQAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAtLS0CtvBrljdp4q/3qaH4d2igufWm3rczqOKrLS0tFW4kX1Ox1IL7MhOCvK7qphtAAAAAAAAAAAAAAAAtLS0DN+deeDZhln/1HM+/85cI//HTAn/xjgA/8Y4AP/KTw//xj0A/8g+AP/HkkrZtLS0YwAAAAAAAAAAuLWyDeOohP/dl23/3pFp/9yUaP/ahFj/14BP/9RqOP/NWRz/yUQA/8VAAP/IWQL/tLS0mLS0tEEAAAAAtLS0Cei0kv/msJD/6LSW/+i1mf/os5j/5KaD/+WkhP/hmnb/24pg/9mDVP/LXRf/0GUi/7uro6q0tLRNtLS0Aum+ocHouZn/7cKo/+u+ov/svqL/6bie/+Smhv/jp4f/5KB9/96PZv/gmHX/241k/9h+U//dil//tLS0f+S/oDz/0Kv//+DA///lzP//5Mz//97J/+7Gsf/0wqb//9K1///Fpv/kqIn//sKh//+8mv//tYr/6JZr/8ymkcn5yqWRqot3/yAmJ/9nZmL/b2Rd/21wcf//69P/3bak/yUsLv9VUUz//+fL/3hhVP9qamv/KCwt/9e+sf/eq4zl++C2vQAAAP89QEL////q/y0kIP9MT1D////5/0E0LP8eJCX//+HR////8P8LDA7/ZFpW/wEAAP9fYGH/8sen7fvfs70AAAD/PTo3//////9MRUH/AAAA//////9ZUU3/BwcH/woNDP9aVlT/AAAA/7uto/8yKSX/AAAA//Hbvu35yJ+Rqotx/xsYFf9jV0//hXpu/zw1L/9saGX/797W/zcyL/8qJyX/48i7/xIQDf//9OL/b19U/yUfHf/m0rna47qVPP/Ppf//6MP///DU///tz//////////////78//////////////58P///Ob//OHO///r0///8NL/x7mvrLS0tALqvZjB8cWg//fYvv/10rX//vz5//717//+9u///Pbv//3z7v/8+vX/+ODO//jgzf/22ML/6cu467S0tG4AAAAAtLS0CPC3jP/yyan/88qr//3y7f/89O///PTp//z17//+9/H//PXt//feyP/12cD/8syt/7S0tIG0tLQ2AAAAAAAAAAC0tLQM7b6Y//HBmf/32sX//Pbx//vu5v/98uj//vXx//jeyv/1z7X/8Mak/7e0sYW0tLQ9tLS0DQAAAAAAAAAAAAAAALS0tAzruI7H9Muq//no2//87+X//PDo//nq3f/10LT/58Cg5bS0tG60tLQ2tLS0DbS0tAEAAAAAAAAAAAAAAAAAAAAAtLS0Cd/Nvk3r28ul7+HWzvDh1dTl1sm50MW8f7S0tEO0tLQjtLS0CQAAAAAAAAAA8AAAAOAAAADAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAMAAAADgAAAA8AMAAA==" alt=""></span>크루웍스</b>
+      <span class="route-arrow" aria-hidden="true">→</span>
+      <b class="platform"><span class="app-icon"><img src="data:image/x-icon;base64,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" alt=""></span>메일플러그</b>
+    </div>
+  </div>
+  <nav class="home-nav" aria-label="전환 안내 페이지">
+    <a href="#plan" class="home-choice choose-plan" aria-labelledby="choose-plan-title" aria-describedby="choose-plan-description">
+      <span class="choice-symbol" aria-hidden="true"></span>
+      <span class="choice-text">
+        <strong id="choose-plan-title">그룹웨어 전환 계획</strong>
+        <small id="choose-plan-description">단계별 일정과 메일 이전</small>
+      </span>
+      <span class="choice-arrow" aria-hidden="true">→</span>
+    </a>
+    <a href="#faq" class="home-choice choose-faq" aria-labelledby="choose-faq-title" aria-describedby="choose-faq-description">
+      <span class="choice-symbol" aria-hidden="true">?</span>
+      <span class="choice-text">
+        <strong id="choose-faq-title">직원 FAQ</strong>
+        <small id="choose-faq-description">첫 로그인, 메일, 전자결재</small>
+      </span>
+      <span class="choice-arrow" aria-hidden="true">→</span>
+    </a>
+  </nav>
+</section>
+<section id="plan" data-view="plan" hidden>
+ <header class="page-head plan-heading">
+  <div>
+    <h1 class="jump" tabindex="-1">그룹웨어 전환 계획</h1>
+    <p>동오정밀의 메일·전자결재·일정·게시판을 메일플러그로 전환합니다.</p>
+  </div>
+  <section class="target" aria-labelledby="start-heading">
+   <h2 id="start-heading">전 직원 사용 시작 목표</h2>
+   <time datetime="2027-01-22">2027년 1월 22일(금)</time>
+   <p>업무 시작부터 사용 목표</p>
+   <p>확정 일시와 접속 주소는 크루웍스 공지사항에 안내합니다.</p>
+  </section>
+ </header>
+ <section class="plan-block" id="schedule">
+  <h2 tabindex="-1">단계별 일정</h2>
+  <p class="plan-intro">서비스 신청과 업체 작업 일정 협의 후 1월 4일 개통을 목표로 합니다. 아래는 준비 일정이며 확정 일시와 접속 주소는 크루웍스 공지사항에 안내합니다.</p>
+  <ol class="roadmap">
+    <li><strong>1/4(월)</strong><span><b>서비스 개통 목표</b></span><span>직원 계정·조직도와 기본 권한을 설정합니다.</span></li>
+    <li><strong>1/5~1/8</strong><span><b>시험 이전</b></span><span>시험 계정에서 받은메일·보낸메일·개인 폴더와 첨부파일을 대조합니다.</span></li>
+    <li><strong>1/11~1/15</strong><span><b>본 이전</b></span><span>확인한 범위의 메일을 옮기고 결재 양식·게시판을 점검합니다.</span></li>
+    <li><strong>1/18(월)</strong><span><b>직원 사전 안내</b></span><span>첫 로그인과 전환 전후 할 일을 안내하고, 이전 누락을 보완합니다.</span></li>
+    <li><strong>1/20(수)</strong><span><b>최종 점검</b></span><span>메일 이전·로그인·결재·게시판과 기존 자료 조회를 확인해 전환 여부를 결정합니다.</span></li>
+    <li><strong>1/21(목) 업무 종료 후</strong><span><b>메일 전환 작업</b></span><span>회사 메일 연결을 바꾸고 사외 메일 송수신을 확인합니다.</span></li>
+    <li class="target-row"><strong>1/22(금) 업무 시작</strong><span><b>직원 사용 시작 목표</b></span><span>작업 완료 공지 후 새 메일·기안·일정을 메일플러그에서 이용합니다.</span></li>
+  </ol>
+  <p class="plan-rule">개통이나 점검이 늦어지면 전환을 보류하고 1월 29일(금)을 사용 시작 예비일로 검토합니다.</p>
+ </section>
+ <section class="plan-block" id="after-rollout"><h2 tabindex="-1">전환 후 업무</h2><div class="plan-grid"><article class="info-cell"><h3>회사 메일</h3><p>현재 회사 메일 주소를 유지합니다. 시험 결과를 확인한 뒤 기존 받은메일·보낸메일과 첨부파일의 이전 범위를 정합니다.</p></article><article class="info-cell"><h3>전자결재</h3><p>새 기안은 메일플러그에서 올립니다. 크루웍스에서 진행 중인 결재는 크루웍스에서 마무리합니다.</p></article><article class="info-cell"><h3>게시판·기존 자료</h3><p>메뉴와 게시판 사용 방법은 사내 공지에서 확인하세요. 이전에 작성한 결재문서와 게시글은 크루웍스에서 기존 권한으로 조회합니다.</p></article><article class="info-cell"><h3>일정</h3><p>새 일정은 메일플러그에 등록합니다. 이미 등록한 일정 중 전환 후에도 필요한 것은 새 시스템에서 다시 등록하세요.</p></article></div>
+ <a class="cross-link" href="#faq">직원 FAQ 보기 →</a></section>
+</section><section id="faq" data-view="faq" hidden><header class="page-head"><h1 class="jump" tabindex="-1">직원 FAQ</h1><p>첫 로그인부터 메일 이전, 전자결재, 게시판, 모바일 이용까지 확인하세요.</p></header><section class="work faq-lead" id="work" aria-labelledby="work-heading">
+  <h2 class="title" id="work-heading">전환 전후에 할 일</h2>
+  <div class="work-grid">
+   <article><h3>전환 전</h3><p>크루웍스를 계속 사용하세요. 공지사항에서 <strong>전환 일시와 첫 로그인 방법</strong>을 확인해 주세요.</p></article>
+   <article><h3>전환 후</h3><p>공지된 주소로 로그인하세요. <strong>새 메일·기안·일정</strong>은 메일플러그에서 작성하세요.</p></article>
+  </div>
+ </section>
+ <section class="facts" aria-label="메일 주소와 기존 자료">
+  <article><h3>회사 메일 주소</h3><p>지금 쓰는 회사 메일 주소 그대로</p></article>
+  <article><h3>진행 중인 결재</h3><p>이미 올린 기안은 크루웍스에서 마무리</p></article>
+  <article><h3>기존 자료</h3><p>과거 결재문서·게시글은 크루웍스에서 조회</p></article>
+ </section>
+ <section class="finder" id="questions" aria-labelledby="faq-title">
+  <h2 class="title" id="faq-title">직원 질문 검색</h2>
+  <p id="query-tips" class="helper">업무명이나 궁금한 내용을 입력하세요.</p>
+  <form role="search" class="search" id="search-form">
+   <div class="searchbox"><input id="query" type="search" autocomplete="off" aria-label="직원 질문 검색" aria-describedby="query-tips" placeholder="예: 첫 로그인, 보낸메일, 대용량 첨부"></div>
+   <button id="clear" type="button" class="ghost" hidden>지우기</button>
+  </form>
+  <div id="suggestions" class="shortcuts"><span>바로 찾기</span>
+    <button type="button" class="shortcut" data-query="첫 로그인">첫 로그인</button><button type="button" class="shortcut" data-query="메일 이전">메일 이전</button><button type="button" class="shortcut" data-query="진행 중인 결재">진행 중인 결재</button><button type="button" class="shortcut" data-query="대용량 첨부">대용량 첨부</button><button type="button" class="shortcut" data-query="모바일 결재">모바일 결재</button>
+  </div>
+  <nav class="filters" id="filters" aria-label="질문 분류">
+    <button class="filter" type="button" data-category="전체" aria-pressed="true">전체</button>
+    <button class="filter" type="button" data-category="전환·접속" aria-pressed="false">전환·접속</button>
+    <button class="filter" type="button" data-category="메일" aria-pressed="false">메일</button>
+    <button class="filter" type="button" data-category="전자결재" aria-pressed="false">전자결재</button>
+    <button class="filter" type="button" data-category="게시판·일정" aria-pressed="false">게시판·일정</button>
+    <button class="filter" type="button" data-category="모바일·메신저" aria-pressed="false">모바일·메신저</button>
+    <button class="filter" type="button" data-category="지원" aria-pressed="false">지원</button>
+   </nav>
+  
+  <div class="results-bar"><h3 id="result-title">많이 묻는 질문</h3><span id="count" aria-live="polite" role="status"></span></div>
+  <div id="results" role="region" aria-labelledby="result-title"></div><button type="button" class="more" id="more" hidden>더 보기</button>
+  <noscript><p>질문을 검색하려면 이 파일을 내려받아 Edge 또는 Chrome에서 열어 주세요.</p></noscript>
+ </section>
+</section><footer class="foot"><p><strong>업무 문의</strong>　동오정밀 총무팀 전산담당</p><a href="https://www.mailplug-help.com/" target="_blank" rel="noopener noreferrer">메일플러그 공식 도움말</a></footer></main><script id="faq-data" type="application/json">
+[
+  {
+    "category": "전환·접속",
+    "title": "언제부터 메일플러그를 쓰나요?",
+    "answer": "2027년 1월 22일(금) 업무 시작이 목표입니다. 1월 20일 최종 점검을 거쳐 전환 여부를 결정합니다. 확정 일시와 접속 방법은 크루웍스 공지사항에서 확인하세요.",
+    "keywords": "사용 시작일 1/22 1월22일 날짜 개통 전환일 전환 일정 언제"
+  },
+  {
+    "category": "전환·접속",
+    "title": "처음 로그인하려면 어떻게 하나요?",
+    "answer": "크루웍스 공지사항에 안내된 접속 주소를 열고 배정받은 회사 계정으로 로그인하세요. 초기 비밀번호 변경이나 추가 인증 안내가 나오면 화면에 따라 진행하세요.",
+    "keywords": "첫 로그인 초기 비밀번호 계정 접속 주소 링크 사용방법 접속오류"
+  },
+  {
+    "category": "메일",
+    "title": "회사 메일 주소가 바뀌나요?",
+    "answer": "지금 쓰는 회사 메일 주소를 그대로 사용합니다. 메일 연결 변경이 적용되면 새 메일은 메일플러그에서 주고받습니다.",
+    "keywords": "이메일 메일주소 주소 변경 도메인 거래처 고객 발송 수신"
+  },
+  {
+    "category": "메일",
+    "title": "받은메일과 보낸메일은 어디까지 옮기나요?",
+    "answer": "대표 시험 계정에서 받은메일·보낸메일·개인 폴더와 첨부파일을 대조한 뒤 전체 이전 범위를 정합니다. 기존 서버가 받은메일만 내보낼 수 있으면 보낸메일과 폴더는 별도 백업·이전 가능 여부를 확인합니다.",
+    "keywords": "메일 이전 이관 과거메일 마이그레이션 받은편지함 발신함 보낸 메일 보관 이전 범위 시험 이전",
+    "source": [
+      "메일플러그 메일 이전 안내",
+      "https://www.mailplug-help.com/7065f65f-8d0d-44fd-88f8-fbbb1e49d4f9"
+    ]
+  },
+  {
+    "category": "전자결재",
+    "title": "진행 중인 결재는 어디서 마무리하나요?",
+    "answer": "전환 전에 크루웍스에 올린 기안은 크루웍스에서 결재를 마무리합니다. 전환 후 새 기안은 메일플러그에 올리세요.",
+    "keywords": "미결 결재중 기안 상신 승인 미완료 진행중결재"
+  },
+  {
+    "category": "게시판·일정",
+    "title": "기존 게시글과 결재문서는 어디서 보나요?",
+    "answer": "전환 전 게시글·완료 결재문서와 첨부파일은 크루웍스에서 기존 권한에 따라 조회합니다. 새 게시판과 결재함은 메일플러그에서 이용하세요.",
+    "keywords": "옛 결재문서 자료조회 과거 게시판 첨부파일 이력 원본 크루웍스 자료 이관 백업"
+  },
+  {
+    "category": "전환·접속",
+    "title": "크루웍스에서 무엇이 바뀌나요?",
+    "answer": "전환일부터 메일·전자결재·일정·게시판을 메일플러그에서 이용합니다. 크루웍스에서는 과거 자료를 조회하고 진행 중인 결재를 마무리합니다.",
+    "keywords": "그룹웨어 무엇 메일플러그 도입 이유 전환 목적 기능 달라지는 점"
+  },
+  {
+    "category": "전환·접속",
+    "title": "전환 당일 메일이 잠시 안 되면 어떻게 하나요?",
+    "answer": "메일 전환은 1월 21일(목) 업무 종료 후 진행할 계획입니다. 전환 중 송수신 확인이 지연될 수 있으니 긴급 발송 건은 작업 전에 처리해 주세요. 일정이 바뀌면 크루웍스 공지에서 다시 안내합니다.",
+    "keywords": "전환 중단 지연 장애 저녁 1/21 메일 전환 수신 전환 당일 예비일"
+  },
+  {
+    "category": "전환·접속",
+    "title": "회사 PC에 새 프로그램을 설치해야 하나요?",
+    "answer": "PC에서는 최신 Chrome 또는 Edge에서 공지된 주소를 열면 됩니다. 구형 인터넷 익스플로러는 지원되지 않습니다. PC 메신저 설치는 사내 안내에 따르세요.",
+    "keywords": "엣지 크롬 인터넷 익스플로러 IE 크롬설치 윈도우 Windows11 브라우저 프로그램 설치 사양",
+    "source": [
+      "메일플러그 지원 브라우저 안내",
+      "https://www.mailplug-help.com/41b0551b-47d3-8060-8c97-e498d366335f"
+    ]
+  },
+  {
+    "category": "전환·접속",
+    "title": "로그인 비밀번호나 인증 문제가 생기면 어떻게 하나요?",
+    "answer": "안내받은 주소와 회사 계정을 확인한 뒤, 계속 막히면 총무팀 전산담당에 문의하세요. 공용 PC에서는 로그인 상태 유지를 해제하고 사용이 끝나면 로그아웃하세요.",
+    "keywords": "로그인 안됨 비밀번호 분실 초기화 재설정 인증 2단계 OTP 공용 컴퓨터 잠김"
+  },
+  {
+    "category": "전환·접속",
+    "title": "태국어 등 다른 언어로 바꿀 수 있나요?",
+    "answer": "PC 웹에서는 우측 상단 프로필의 언어 설정에서 태국어·영어·베트남어 등 지원 언어로 바꿀 수 있습니다. 직원이 작성한 게시글이나 회사 결재 양식의 내용은 작성 언어로 표시됩니다.",
+    "keywords": "언어 다국어 태국 태국어 영어 일본어 중국어 베트남어 인도네시아어 Thai language",
+    "source": [
+      "메일플러그 언어 설정 안내",
+      "https://www.mailplug-help.com/f9858676-a935-4ebe-b057-b4d4eaab6958"
+    ]
+  },
+  {
+    "category": "전환·접속",
+    "title": "계정이나 소속 부서가 다르게 보이면 어떻게 하나요?",
+    "answer": "총무팀 전산담당에 이름과 소속, 확인이 필요한 메뉴를 알려주세요. 계정 등록·변경은 사내 서비스요청에 접수하고, 로그인이 막혀 접수가 어려우면 전산담당에 직접 문의하세요.",
+    "keywords": "신규 입사 계정 추가 삭제 ID 부서이동 조직도 권한 부서명 계정 변경 서비스요청"
+  },
+  {
+    "category": "메일",
+    "title": "메일 첨부파일과 개인 폴더도 옮겨지나요?",
+    "answer": "이전 도구는 기존 서버가 IMAP을 지원하면 보낸메일·개인 폴더와 메일에 붙은 첨부파일까지 옮길 수 있습니다. POP3만 되면 받은메일함이 대상입니다. 필요한 메일은 EML 백업 파일로 보완할 수 있는지도 확인합니다.",
+    "keywords": "폴더 개인폴더 큰파일 첨부 메일 이전 누락 IMAP POP3 EML 보낸편지함 메일백업",
+    "source": [
+      "메일플러그 메일 이전 안내",
+      "https://www.mailplug-help.com/7065f65f-8d0d-44fd-88f8-fbbb1e49d4f9"
+    ]
+  },
+  {
+    "category": "메일",
+    "title": "크루웍스에서도 새 메일을 동시에 받을 수 있나요?",
+    "answer": "전환이 적용된 뒤 들어오는 새 외부 메일은 메일플러그에서 받습니다. 크루웍스와 동시 수신은 지원되지 않습니다. 전환 안내를 받은 뒤에는 메일플러그에서 새 메일을 확인하세요.",
+    "keywords": "동시 수신 크루웍스 메일 두곳 이중 수신 자동수신 수동 수신 새 메일 수신처"
+  },
+  {
+    "category": "메일",
+    "title": "전환 전후 빠진 메일을 발견하면 어떻게 하나요?",
+    "answer": "받은 시간, 발신자, 제목 또는 첨부파일 이름을 총무팀 전산담당에게 알려주세요. 전환 전후 두 메일함을 확인합니다. PC의 Outlook에만 저장된 메일이라면 함께 알려주세요.",
+    "keywords": "메일 누락 삭제 찾기 발신인 받은메일 분실 누락 첨부파일 과거 메일 로컬 메일 PST"
+  },
+  {
+    "category": "메일",
+    "title": "메일 첨부 용량과 다운로드 기간은 어떻게 되나요?",
+    "answer": "20MB 미만은 일반 첨부로 발송됩니다. 20MB 이상은 대용량으로 전환되며 최대 2GB까지 첨부할 수 있습니다. 메일플러그로 보낸 대용량 첨부의 다운로드 기간은 30일입니다.",
+    "keywords": "용량 제한 도면 CAD 사진 대용량 첨부 다운로드 만료 20MB 2GB 30일",
+    "source": [
+      "메일플러그 대용량 첨부 안내",
+      "https://www.mailplug-help.com/3ae0551b-47d3-80e3-9652-e9e64c6ed634"
+    ]
+  },
+  {
+    "category": "메일",
+    "title": "메일함 용량과 보관 기간은 어떻게 되나요?",
+    "answer": "도입 검토 상품의 메일함은 계정별 용량과 보관 기한에 제한이 없습니다. 대용량 첨부의 다운로드 기간과 드라이브 용량은 별도로 적용됩니다.",
+    "keywords": "메일함 저장 용량 무제한 무기한 저장 공간 사용량 기한 보존 보관기간"
+  },
+  {
+    "category": "메일",
+    "title": "Outlook으로 계속 메일을 쓸 수 있나요?",
+    "answer": "웹메일을 기본으로 사용하세요. Outlook 연동이 필요하면 전산담당에게 요청해 주세요. 업체 안내는 클래식 Outlook에서 앱 비밀번호를 쓰는 방식이며, 새 Outlook(New Outlook)은 지원 범위에 포함되지 않습니다.",
+    "keywords": "아웃룩 Outlook outlook classic New Outlook 메일 앱 POP3 IMAP SMTP 계정 설정 앱 비밀번호",
+    "source": [
+      "메일플러그 Outlook 지원 안내",
+      "https://www.mailplug-help.com/26f0551b-47d3-81a4-9412-c0befc0aea88"
+    ]
+  },
+  {
+    "category": "메일",
+    "title": "대표메일이나 부서 공용메일은 어떻게 쓰나요?",
+    "answer": "대표·공용메일은 이용 담당자와 발신·수신 권한을 확인해 설정합니다. 공용 주소가 발신 목록에 없거나 메일이 누락되면 담당 부서와 전산담당에 알려주세요.",
+    "keywords": "대표 메일 대표메일 부서메일 공동 공용메일 공유메일 공용 계정 수신 담당자"
+  },
+  {
+    "category": "메일",
+    "title": "메일 서명이나 자동 분류를 쓸 수 있나요?",
+    "answer": "메일 설정에서 서명, 자동 분류, 부재 중 응답을 설정할 수 있습니다. 크루웍스에서 쓰던 서명·분류 규칙이 필요한 경우 메일플러그에서 확인하고 다시 설정하세요.",
+    "keywords": "서명 시그니처 자동분류 부재중 규칙 필터 스팸 검색 메일 설정 답장"
+  },
+  {
+    "category": "메일",
+    "title": "잘못 보낸 메일을 회수할 수 있나요?",
+    "answer": "메일 회수는 같은 회사 도메인으로 보낸 메일에 한해 제공됩니다. 거래처 등 외부로 보낸 메일은 회수를 기대하기 어려우니 정정 메일이나 전화로 바로 알려주세요.",
+    "keywords": "잘못 보냄 메일 회수 취소 첨부파일 오발송 거래처 외부"
+  },
+  {
+    "category": "전자결재",
+    "title": "기안할 때 쓰던 결재 양식은 어떻게 되나요?",
+    "answer": "현행 양식 중 계속 쓰는 서식을 메일플러그에 등록하고 결재선을 설정합니다. 기안 전 양식과 결재선을 확인하고, 필요한 양식이 없으면 전산담당에 알려주세요.",
+    "keywords": "결재양식 결재선 서식 기안서 품의서 상신 승인 양식함"
+  },
+  {
+    "category": "전자결재",
+    "title": "휴대폰에서 기안과 결재도 할 수 있나요?",
+    "answer": "최신 앱은 문서 조회·승인·반려와 새 기안 상신을 지원합니다. 전환 전에 동오정밀 양식을 모바일에서 시험합니다. 사용 가능 안내를 받기 전에는 PC에서 새 기안을 올려주세요.",
+    "keywords": "모바일 휴대전화 스마트폰 아이폰 안드로이드 승인 반려 휴대폰 기안 상신 모바일결재",
+    "source": [
+      "메일플러그 모바일 결재 안내",
+      "https://www.mailplug-help.com/b1ded80c-49e4-4760-8330-168227826bc1"
+    ]
+  },
+  {
+    "category": "전자결재",
+    "title": "부서 문서나 결재함이 안 보이면 어떻게 하나요?",
+    "answer": "문서와 게시판은 업무에 필요한 범위에서 열람 권한을 적용합니다. 조회할 문서나 메뉴가 안 보이면 문서명·부서·필요한 권한을 총무팀 전산담당에게 알려주세요.",
+    "keywords": "권한 열람 접근 전사문서함 전사공유함 부서문서함 기안함 결재함 관리자 문서 조회"
+  },
+  {
+    "category": "게시판·일정",
+    "title": "크루웍스에 미리 등록한 일정은 어떻게 하나요?",
+    "answer": "전환 후에도 필요한 일정은 기존 등록자가 메일플러그에 다시 등록합니다. 새 일정은 메일플러그를 사용하고, 여러 사람이 봐야 하는 일정은 공유 대상을 확인해서 등록하세요.",
+    "keywords": "일정관리 달력 캘린더 회의 일정 재등록 개인 일정 공유캘린더"
+  },
+  {
+    "category": "게시판·일정",
+    "title": "사용할 게시판은 어디서 확인하나요?",
+    "answer": "공지사항과 업무에 필요한 게시판부터 열 예정입니다. 실제 이용 목록과 접근 방법은 사내 공지에서 확인하세요. 게시판마다 열람·작성 권한이 다를 수 있습니다.",
+    "keywords": "게시판 목록 공지 글 작성 게시판 권한 협력사 사내 소식 경조 부서 자료공유"
+  },
+  {
+    "category": "게시판·일정",
+    "title": "결재나 게시판에 큰 파일을 올릴 수 있나요?",
+    "answer": "업체 안내 기준으로 결재·게시판·일정에 올린 20MB 이상 파일은 드라이브 용량을 사용합니다. 기본 드라이브 용량은 계정당 1GB 기준입니다. 큰 도면과 사진은 올리기 전에 여유 용량을 확인하세요.",
+    "keywords": "게시판 첨부 기안 첨부 용량 파일 드라이브 20MB 1GB CAD 도면 큰파일 업로드",
+    "source": [
+      "메일플러그 기본 드라이브 용량",
+      "https://www.mailplug-help.com/16b9b228-4323-4449-b2f1-1d190f6048cc"
+    ]
+  },
+  {
+    "category": "게시판·일정",
+    "title": "한글·엑셀·도면 파일은 어떻게 열어 보나요?",
+    "answer": "전환 전 대표 PC에서 한글·Office 파일의 첨부, 다운로드, 열기를 점검합니다. 파일 미리보기나 웹 편집 범위는 형식과 사용 설정에 따라 다르니, 안 열리는 파일은 내려받아 기존 업무 프로그램으로 여세요.",
+    "keywords": "한글 HWP HWPX 엑셀 xlsx 워드 docx Office CAD DWG 도면 파일 미리보기 호환성 열기"
+  },
+  {
+    "category": "게시판·일정",
+    "title": "업무일지·웹하드나 근태·회의실 예약도 사용하나요?",
+    "answer": "기존 업무지시·업무일지·웹하드·교육자료는 초기 개설에서 제외하고 과거 자료는 크루웍스에서 조회합니다. 근태·예약·Task 등은 제품 기능이며 실제 사용 범위는 사내 안내를 따르세요.",
+    "keywords": "업무관리 업무일지 업무지시 웹하드 교육자료 근태 출퇴근 휴가 예약 회의실 자원예약 Task 업무 관리"
+  },
+  {
+    "category": "게시판·일정",
+    "title": "주소록에서 동료를 찾거나 개인 연락처를 옮길 수 있나요?",
+    "answer": "메일플러그의 사내 연락처는 조직도를 기준으로 찾을 수 있습니다. 개인 연락처는 CSV 가져오기를 지원합니다. 기존 주소록을 옮겨야 하면 내보낼 수 있는 형식을 전산담당과 확인하세요.",
+    "keywords": "주소록 연락처 조직도 주소 자동완성 메일 주소 가져오기 CSV 내보내기"
+  },
+  {
+    "category": "모바일·메신저",
+    "title": "휴대폰에 어떤 앱을 설치하나요?",
+    "answer": "Google Play 또는 App Store에서 ‘메일플러그 그룹웨어/기업메일’ 앱을 설치하고, 사내 안내에 나온 회사 계정으로 로그인하세요. 채팅은 별도의 메일플러그 메신저 앱을 사용합니다.",
+    "keywords": "앱 다운로드 설치 모바일 아이폰 아이패드 Android iOS 안드로이드 애플 앱스토어 메일앱",
+    "source": [
+      "메일플러그 공식 앱 설치 안내",
+      "https://www.mailplug-help.com/d9ce3b08-2f2c-4a75-b5d3-2b887fc8891c"
+    ]
+  },
+  {
+    "category": "모바일·메신저",
+    "title": "PC·휴대폰 메신저는 어떻게 쓰나요?",
+    "answer": "메일플러그 메신저는 PC와 휴대폰에서 쓸 수 있습니다. 설치와 사용 시작 시점은 사내 공지를 확인하세요. 메일·전자결재 등 그룹웨어 업무는 공지된 브라우저 주소나 그룹웨어 앱에서 여세요.",
+    "keywords": "크루메시지 크루웍스 메신저 PC 앱 채팅 메신저 바로가기 접속 직접 접속",
+    "source": [
+      "메일플러그 메신저 안내",
+      "https://www.mailplug-help.com/guide/groupware/messenger"
+    ]
+  },
+  {
+    "category": "모바일·메신저",
+    "title": "메신저 파일과 대화는 얼마나 보관되나요?",
+    "answer": "제품 기준 파일 전송은 최대 1GB, 파일 다운로드 기간은 최대 30일, 메시지 보관은 최대 60개월입니다. 실제 기간은 회사 설정에 따르므로 업무에 필요한 파일은 기간 안에 저장하세요.",
+    "keywords": "채팅 기록 파일 보관 대화방 다운로드 만료 1GB 30일 60개월",
+    "source": [
+      "메일플러그 메신저 보관 기간",
+      "https://www.mailplug-help.com/7dc4d3e4-7dd0-4717-836b-ba7460456e5d"
+    ]
+  },
+  {
+    "category": "지원",
+    "title": "메일이나 결재가 작동하지 않으면 어디에 문의하나요?",
+    "answer": "총무팀 전산담당에게 발생 시간, 어떤 작업을 했는지, 오류 화면을 알려주세요. 메일 오류라면 발신·수신 정보와 제목도 함께 알려주세요. 비밀번호나 문서 본문은 보내지 마세요.",
+    "keywords": "장애 오류 문의 기술지원 연락 담당 문의처 안됨 전산지원 서비스요청 접수"
+  },
+  {
+    "category": "지원",
+    "title": "업무시간 밖에 장애가 나면 어떻게 하나요?",
+    "answer": "사내에 안내된 전산 연락 경로로 알려주세요. 업체의 일반 상담은 평일 09:00~18:00이며, 점심시간 12:00~13:00은 제외됩니다. 긴급 장애는 전산담당이 업체 장애 창구로 접수합니다.",
+    "keywords": "야간 저녁 주말 휴일 장애 긴급 응답 복구 시간 고객센터 상담",
+    "source": [
+      "메일플러그 일반 상담 시간",
+      "https://www.mailplug-help.com/06eaa870-73cb-4662-ac88-6ee35b2d2feb"
+    ]
+  }
+]
+</script><script>
+const records=JSON.parse(document.querySelector("#faq-data").textContent);
+const field=document.querySelector("#query");
+const clear=document.querySelector("#clear");
+const filters=document.querySelector("#filters");
+
+const list=document.querySelector("#results");
+const count=document.querySelector("#count"); 
+const more=document.querySelector("#more");
+let category="전체";
+
+let limit=6;
+
+const compact=value=>value.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu,"");
+const stop=new Set(["어디","어디서","어떻게","뭐","무엇","어떤","있나요","되나요","알려줘","하나요","내가","할까요"]);
+const tokens=value=>value.normalize("NFKC").toLowerCase().split(/[^\p{L}\p{N}]+/u)
+ .map(word=>word.replace(/(에서는|에서|으로|부터|까지|에는|에도|은|는|을|를|이|가|에)$/u,""))
+ .filter(word=>word.length>1&&!stop.has(word));
+const index=records.map(e=>({...e,titleKey:compact(e.title),keys:compact(e.keywords),answerKey:compact(e.answer)}));
+
+function score(e,key,parts){
+ if(!key)return 1;
+ if(e.titleKey===key)return 1000;
+ const match=(e.titleKey.includes(key)?60:0)+(e.keys.includes(key)?29:0)+(e.answerKey.includes(key)?10:0);
+ const words=parts.map(w=>e.titleKey.includes(w)?10:e.keys.includes(w)?5:e.answerKey.includes(w)?2:0);
+ return match+words.reduce((sum,w)=>sum+w,0)+(words.length&&words.every(Boolean)?14:0);
+}
+function entryMatches(e){return category==="전체"||e.category===category;}
+function make(tag,label,className){
+ const node=document.createElement(tag);
+ node.textContent=label;
+ if(className)node.className=className;
+ return node;
+}
+function link(label,href){
+ const a=make("a",label);
+ a.href=href;a.target="_blank";a.rel="noopener noreferrer";
+ return a;
+}
+function card(e,open){
+ const detail=make("details",""); detail.open=open;
+ const heading=make("summary","");
+ const group=e.group?e.group+" · "+(e.opening?"새로 개설":"개설 제외"):e.category;
+ const labels=make("span","");
+ labels.append(make("small",group,"category-label"),make("strong",e.title,"question"));
+ heading.append(labels);
+ const answer=make("div","","answer");
+ answer.append(make("p",e.answer));
+ if(e.source)answer.append(link(...e.source));
+ detail.append(heading,answer);
+ return detail;
+}
+function render(){
+ const q=field.value.trim(), key=compact(q), parts=tokens(q);
+ const matches=index.filter(e=>entryMatches(e))
+  .map(e=>({e,relevance:score(e,key,parts)}))
+  .filter(row=>row.relevance>0)
+  .sort((a,b)=>b.relevance-a.relevance);
+ 
+ clear.hidden=!field.value;
+ document.querySelector("#result-title").textContent=key?"검색 결과":category==="전체"?"많이 묻는 질문":category;
+ count.textContent=matches.length+"건";
+ list.replaceChildren();
+ if(!matches.length){
+  const message=make("div","","empty");
+  message.append(make("p","검색 결과가 없습니다. ‘메일 이전’이나 ‘모바일 결재’처럼 짧은 검색어로 다시 찾아보세요."));
+  message.append(link("메일플러그 공식 도움말","https://www.mailplug-help.com/"));
+  list.append(message);
+ }else{
+  const opened=Boolean(key);
+  for(const [i,{e}] of matches.slice(0,limit).entries())list.append(card(e,opened&&i===0));
+ }
+ more.hidden=matches.length<=limit;
+ more.textContent="질문 더 보기";
+}
+function setCategory(name){
+ category=name;
+ for(const button of filters.querySelectorAll("button")){
+  button.setAttribute("aria-pressed",String(button.dataset.category===name));
+ }
+
+}
+document.querySelector("#search-form").addEventListener("submit",event=>event.preventDefault());
+field.addEventListener("input",()=>{limit=6;render();});
+clear.addEventListener("click",()=>{field.value="";limit=6;render();field.focus();});
+more.addEventListener("click",()=>{
+ const oldCount=list.childElementCount;
+ limit+=12;render();
+ list.children[oldCount]?.querySelector("summary")?.focus();
+});
+filters.addEventListener("click",event=>{
+ const button=event.target.closest("button[data-category]");
+ if(!button)return;
+ setCategory(button.dataset.category); 
+
+ limit=6;render();
+});
+document.querySelector("#suggestions").addEventListener("click",event=>{
+ const button=event.target.closest("button[data-query]");
+ if(!button)return;
+ setCategory("전체");field.value=button.dataset.query;limit=6;render();field.focus();
+});
+render();
+</script><script>
+(() => {
+  const key = "dongoh-employee-appearance";
+  const root = document.documentElement;
+  const button = document.querySelector("#theme-toggle");
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  let manual = false;
+  try {
+    const saved = localStorage.getItem(key);
+    manual = saved === "dark" || saved === "light";
+  } catch {}
+
+  function apply(dark) {
+    root.dataset.theme = dark ? "dark" : "light";
+    button.setAttribute("aria-pressed", String(dark));
+  }
+
+  apply(root.dataset.theme === "dark");
+  button.hidden = false;
+  button.addEventListener("click", () => {
+    manual = true;
+    apply(root.dataset.theme !== "dark");
+    try { localStorage.setItem(key, root.dataset.theme); } catch {}
+  });
+  system.addEventListener("change", event => {
+    if (!manual) apply(event.matches);
+  });
+})();
+</script><script>
+(() => {
+  const views = Array.from(document.querySelectorAll("[data-view]"));
+  const navigation = Array.from(document.querySelectorAll("[data-nav]"));
+  const brand = document.querySelector(".brand");
+  const skip = document.querySelector(".skip");
+  const pageTitles = {home:"메일플러그 전환 안내", plan:"그룹웨어 전환 계획", faq:"직원 FAQ"};
+  function route(focus) {
+    const slug = location.hash.slice(1);
+    const destination = document.getElementById(slug);
+    const section = destination?.closest("[data-view]") || document.querySelector("#home");
+    const key = section.dataset.view;
+    document.documentElement.dataset.activeView = key;
+    if (key === "home") brand.removeAttribute("href");
+    else brand.setAttribute("href", "#home");
+    for (const view of views) view.hidden = view !== section;
+    for (const link of navigation) {
+      if (link.dataset.nav === key) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    }
+    document.title = "동오정밀 | " + pageTitles[key];
+
+    if (!focus && !slug) return;
+    if (destination && destination !== section) {
+      destination.scrollIntoView();
+      if (focus) (destination.matches("button") ? destination : destination.querySelector("h2"))?.focus({preventScroll:true});
+    } else {
+      window.scrollTo({top:0, behavior:"instant"});
+      if (focus) section.querySelector("h1")?.focus({preventScroll:true});
+    }
+  }
+  skip.addEventListener("click", event => {
+    event.preventDefault();
+    document.querySelector("[data-view]:not([hidden]) h1").focus();
+  });
+  window.addEventListener("hashchange", () => route(true));
+  route(false);
+})();
+</script><noscript><style>[data-view][hidden]{display:block!important}</style></noscript></body></html>
